@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your resumes on ResumeAI Dashboard.">
+  <title>ResumeAI — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">
+        <div class="logo-icon"><i data-lucide="file-text"></i></div>
+        <span class="logo-text">Resume<span class="logo-accent">AI</span></span>
+      </a>
+      <div class="nav-actions">
+        <span class="user-greeting" id="userGreeting">Hello!</span>
+        <button class="btn btn-ghost btn-sm" id="btnLogout">
+          <i data-lucide="log-out"></i> Log Out
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== DASHBOARD CONTENT ===== -->
+  <main class="dashboard-main">
+    <div class="section-container">
+      <!-- Header -->
+      <div class="dashboard-header">
+        <div>
+          <h1>My Resumes</h1>
+          <p>Create, edit, and manage your resumes</p>
+        </div>
+        <a href="editor.html" class="btn btn-primary">
+          <i data-lucide="plus"></i>
+          New Resume
+        </a>
+      </div>
+
+      <!-- Resume Cards Grid -->
+      <div class="resume-cards" id="resumeCards">
+        <!-- New Resume Card (always visible) -->
+        <a href="editor.html" class="resume-card new-resume-card" id="newResumeCard">
+          <div class="new-resume-icon">
+            <i data-lucide="plus"></i>
+          </div>
+          <h3>Create New Resume</h3>
+          <p>Start from scratch with AI assistance</p>
+        </a>
+
+        <!-- Saved resumes loaded dynamically -->
+      </div>
+
+      <!-- Empty State (when no saved resumes) -->
+      <div class="dashboard-empty" id="dashboardEmpty" style="display:none;">
+        <i data-lucide="file-plus"></i>
+        <h3>No resumes yet</h3>
+        <p>Create your first AI-powered resume and start applying to your dream job!</p>
+        <a href="editor.html" class="btn btn-primary">
+          <i data-lucide="plus"></i> Create Your First Resume
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script src="js/firestore-service.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

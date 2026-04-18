@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Build professional, ATS-friendly resumes in minutes with AI-powered suggestions. Free resume builder with multiple templates and PDF download.">
+  <title>ResumeAI — Build Your Perfect Resume with AI</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons (lightweight icon library) -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!-- Our Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">
+        <div class="logo-icon">
+          <i data-lucide="file-text"></i>
+        </div>
+        <span class="logo-text">Resume<span class="logo-accent">AI</span></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#templates">Templates</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost" id="loginBtn">Log In</a>
+        <a href="login.html" class="btn btn-primary" id="signupBtn">Get Started Free</a>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="hero">
+    <!-- Animated background orbs -->
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge" id="heroBadge">
+          <i data-lucide="sparkles"></i>
+          <span>Powered by AI</span>
+        </div>
+
+        <h1 class="hero-title" id="heroTitle">
+          Build Your <span class="gradient-text">Perfect Resume</span> in Minutes
+        </h1>
+
+        <p class="hero-subtitle" id="heroSubtitle">
+          Stop staring at a blank page. Our AI analyzes your experience and crafts 
+          professional, ATS-friendly resumes that get you interviews.
+        </p>
+
+        <div class="hero-cta" id="heroCTA">
+          <a href="login.html" class="btn btn-primary btn-lg">
+            <i data-lucide="rocket"></i>
+            Start Building — It's Free
+          </a>
+          <a href="#how-it-works" class="btn btn-outline btn-lg">
+            <i data-lucide="play-circle"></i>
+            See How It Works
+          </a>
+        </div>
+
+        <div class="hero-stats" id="heroStats">
+          <div class="stat">
+            <span class="stat-number" data-target="10000">0</span><span class="stat-suffix">+</span>
+            <span class="stat-label">Resumes Created</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-number" data-target="95">0</span><span class="stat-suffix">%</span>
+            <span class="stat-label">ATS Pass Rate</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-number" data-target="3">0</span>
+            <span class="stat-label">Pro Templates</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" id="heroVisual">
+        <div class="resume-preview-card">
+          <div class="preview-header">
+            <div class="preview-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="preview-title">resume_preview.pdf</span>
+          </div>
+          <div class="preview-body">
+            <div class="preview-avatar"></div>
+            <div class="preview-name-block">
+              <div class="preview-line preview-line-name"></div>
+              <div class="preview-line preview-line-title"></div>
+            </div>
+            <div class="preview-section">
+              <div class="preview-line preview-line-heading"></div>
+              <div class="preview-line preview-line-full"></div>
+              <div class="preview-line preview-line-full"></div>
+              <div class="preview-line preview-line-partial"></div>
+            </div>
+            <div class="preview-section">
+              <div class="preview-line preview-line-heading"></div>
+              <div class="preview-skills">
+                <span class="preview-skill"></span>
+                <span class="preview-skill"></span>
+                <span class="preview-skill"></span>
+                <span class="preview-skill"></span>
+              </div>
+            </div>
+            <div class="preview-section">
+              <div class="preview-line preview-line-heading"></div>
+              <div class="preview-line preview-line-full"></div>
+              <div class="preview-line preview-line-full"></div>
+              <div class="preview-line preview-line-partial"></div>
+            </div>
+          </div>
+          <!-- Floating AI badge -->
+          <div class="ai-sparkle-badge">
+            <i data-lucide="sparkles"></i>
+            AI Enhanced
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator" id="scrollIndicator">
+      <div class="scroll-mouse">
+        <div class="scroll-dot"></div>
+      </div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES SECTION ===== -->
+  <section class="features" id="features">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Features</span>
+        <h2 class="section-title">Everything You Need to <span class="gradient-text">Land the Job</span></h2>
+        <p class="section-subtitle">
+          From AI-powered writing to professional templates — we've got every tool 
+          you need to create a standout resume.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card" id="feature1">
+          <div class="feature-icon feature-icon-purple">
+            <i data-lucide="brain"></i>
+          </div>
+          <h3>AI-Powered Writing</h3>
+          <p>Our AI analyzes your experience and generates professional summaries, 
+             bullet points, and objectives tailored to your career.</p>
+        </div>
+
+        <div class="feature-card" id="feature2">
+          <div class="feature-icon feature-icon-blue">
+            <i data-lucide="layout-template"></i>
+          </div>
+          <h3>Pro Templates</h3>
+          <p>Choose from beautifully designed, ATS-friendly templates. Modern, 
+             Classic, or Minimal — switch with one click.</p>
+        </div>
+
+        <div class="feature-card" id="feature3">
+          <div class="feature-icon feature-icon-green">
+            <i data-lucide="download"></i>
+          </div>
+          <h3>PDF Download</h3>
+          <p>Download your resume as a crisp, print-ready PDF. Perfectly formatted 
+             every time, ready to send to recruiters.</p>
+        </div>
+
+        <div class="feature-card" id="feature4">
+          <div class="feature-icon feature-icon-orange">
+            <i data-lucide="eye"></i>
+          </div>
+          <h3>Live Preview</h3>
+          <p>See your resume update in real-time as you type. No guesswork — 
+             what you see is exactly what you get.</p>
+        </div>
+
+        <div class="feature-card" id="feature5">
+          <div class="feature-icon feature-icon-pink">
+            <i data-lucide="shield-check"></i>
+          </div>
+          <h3>ATS-Friendly</h3>
+          <p>All templates are optimized to pass Applicant Tracking Systems. 
+             Your resume actually reaches human recruiters.</p>
+        </div>
+
+        <div class="feature-card" id="feature6">
+          <div class="feature-icon feature-icon-cyan">
+            <i data-lucide="cloud"></i>
+          </div>
+          <h3>Cloud Saved</h3>
+          <p>Your resumes are safely stored in the cloud. Access, edit, and 
+             manage them from any device, anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS SECTION ===== -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">How It Works</span>
+        <h2 class="section-title">Three Steps to Your <span class="gradient-text">Dream Resume</span></h2>
+        <p class="section-subtitle">
+          No complicated setup. No learning curve. Just follow three simple steps.
+        </p>
+      </div>
+
+      <div class="steps-container">
+        <div class="step-card" id="step1">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <i data-lucide="user-plus"></i>
+            </div>
+            <h3>Create Your Account</h3>
+            <p>Sign up for free with your email or Google account. Takes less than 30 seconds.</p>
+          </div>
+          <div class="step-connector">
+            <svg viewBox="0 0 100 20" fill="none"><path d="M0 10 H100" stroke="url(#stepGrad)" stroke-width="2" stroke-dasharray="6 4"/><defs><linearGradient id="stepGrad"><stop offset="0%" stop-color="var(--primary)"/><stop offset="100%" stop-color="var(--accent)"/></linearGradient></defs></svg>
+          </div>
+        </div>
+
+        <div class="step-card" id="step2">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <i data-lucide="pencil-line"></i>
+            </div>
+            <h3>Fill In Your Details</h3>
+            <p>Enter your experience, education, and skills. Our AI will help you write compelling descriptions.</p>
+          </div>
+          <div class="step-connector">
+            <svg viewBox="0 0 100 20" fill="none"><path d="M0 10 H100" stroke="url(#stepGrad2)" stroke-width="2" stroke-dasharray="6 4"/><defs><linearGradient id="stepGrad2"><stop offset="0%" stop-color="var(--primary)"/><stop offset="100%" stop-color="var(--accent)"/></linearGradient></defs></svg>
+          </div>
+        </div>
+
+        <div class="step-card" id="step3">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <i data-lucide="download"></i>
+            </div>
+            <h3>Download & Apply</h3>
+            <p>Pick a template, preview your resume, and download it as a perfect PDF. Start applying!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEMPLATES PREVIEW SECTION ===== -->
+  <section class="templates-section" id="templates">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Templates</span>
+        <h2 class="section-title">Stunning Templates, <span class="gradient-text">Zero Effort</span></h2>
+        <p class="section-subtitle">
+          Each template is designed by professionals and optimized for ATS compatibility.
+        </p>
+      </div>
+
+      <div class="templates-showcase">
+        <div class="template-card" id="templateModern">
+          <div class="template-preview template-modern">
+            <div class="tmpl-sidebar">
+              <div class="tmpl-avatar"></div>
+              <div class="tmpl-sidebar-line"></div>
+              <div class="tmpl-sidebar-line short"></div>
+              <div class="tmpl-sidebar-line"></div>
+              <div class="tmpl-sidebar-line short"></div>
+            </div>
+            <div class="tmpl-main">
+              <div class="tmpl-name-line"></div>
+              <div class="tmpl-title-line"></div>
+              <div class="tmpl-divider"></div>
+              <div class="tmpl-text-line"></div>
+              <div class="tmpl-text-line"></div>
+              <div class="tmpl-text-line short"></div>
+              <div class="tmpl-gap"></div>
+              <div class="tmpl-text-line"></div>
+              <div class="tmpl-text-line"></div>
+              <div class="tmpl-text-line short"></div>
+            </div>
+          </div>
+          <div class="template-info">
+            <h3>Modern</h3>
+            <p>Clean sidebar layout with accent colors</p>
+          </div>
+        </div>
+
+        <div class="template-card featured" id="templateClassic">
+          <div class="template-badge">Popular</div>
+          <div class="template-preview template-classic">
+            <div class="tmpl-classic-header">
+              <div class="tmpl-name-line centered"></div>
+              <div class="tmpl-title-line centered"></div>
+            </div>
+            <div class="tmpl-classic-body">
+              <div class="tmpl-section-heading"></div>
+              <div class="tmpl-text-line"></div>
+              <div class="tmpl-text-line"></div>
+              <div class="tmpl-text-line short"></div>
+              <div class="tmpl-gap"></div>
+              <div class="tmpl-section-heading"></div>
+              <div class="tmpl-text-line"></div>
+              <div class="tmpl-text-line"></div>
+              <div class="tmpl-text-line short"></div>
+            </div>
+          </div>
+          <div class="template-info">
+            <h3>Classic</h3>
+            <p>Traditional top-down professional layout</p>
+          </div>
+        </div>
+
+        <div class="template-card" id="templateMinimal">
+          <div class="template-preview template-minimal">
+            <div class="tmpl-minimal-header">
+              <div class="tmpl-name-line"></div>
+              <div class="tmpl-contacts">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="tmpl-minimal-body">
+              <div class="tmpl-thin-divider"></div>
+              <div class="tmpl-text-line"></div>
+              <div class="tmpl-text-line"></div>
+              <div class="tmpl-text-line short"></div>
+              <div class="tmpl-thin-divider"></div>
+              <div class="tmpl-text-line"></div>
+              <div class="tmpl-text-line"></div>
+              <div class="tmpl-text-line short"></div>
+            </div>
+          </div>
+          <div class="template-info">
+            <h3>Minimal</h3>
+            <p>Ultra-clean design that lets content shine</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA SECTION ===== -->
+  <section class="cta-section" id="cta">
+    <div class="cta-bg">
+      <div class="orb orb-cta-1"></div>
+      <div class="orb orb-cta-2"></div>
+    </div>
+    <div class="section-container">
+      <div class="cta-content">
+        <h2 class="cta-title">Ready to Build Your <span class="gradient-text">Winning Resume</span>?</h2>
+        <p class="cta-subtitle">Join thousands of job seekers who landed their dream job with ResumeAI. It's completely free to get started.</p>
+        <a href="login.html" class="btn btn-primary btn-lg btn-glow">
+          <i data-lucide="rocket"></i>
+          Get Started Free — No Credit Card
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="section-container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="/" class="nav-logo">
+            <div class="logo-icon">
+              <i data-lucide="file-text"></i>
+            </div>
+            <span class="logo-text">Resume<span class="logo-accent">AI</span></span>
+          </a>
+          <p>Build professional resumes with the power of AI. Free, fast, and beautiful.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#templates">Templates</a>
+          <a href="login.html">Get Started</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ResumeAI. Built with ❤️ and AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Our JavaScript -->
+  <script src="js/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Build your AI-powered resume with ResumeAI editor.">
+  <title>ResumeAI — Resume Editor</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!-- html2pdf for PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <!-- Our Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+  <!-- ===== TOP BAR ===== -->
+  <header class="editor-topbar" id="editorTopbar">
+    <div class="topbar-left">
+      <a href="dashboard.html" class="nav-logo">
+        <div class="logo-icon">
+          <i data-lucide="file-text"></i>
+        </div>
+        <span class="logo-text">Resume<span class="logo-accent">AI</span></span>
+      </a>
+    </div>
+
+    <div class="topbar-center">
+      <input type="text" id="resumeTitle" class="resume-title-input" value="Untitled Resume" placeholder="Resume name...">
+      <span class="save-status" id="saveStatus">
+        <i data-lucide="check-circle"></i>
+        <span>Saved</span>
+      </span>
+    </div>
+
+    <div class="topbar-right">
+      <button class="btn btn-ghost btn-sm" id="btnAutoSave" title="Auto-save is enabled">
+        <i data-lucide="save"></i>
+        Auto-save
+      </button>
+      <button class="btn btn-outline btn-sm" id="btnDownloadPDF">
+        <i data-lucide="download"></i>
+        Download PDF
+      </button>
+      <button class="btn btn-primary btn-sm" id="btnSaveCloud">
+        <i data-lucide="cloud"></i>
+        Save
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN EDITOR LAYOUT ===== -->
+  <main class="editor-main">
+    <!-- LEFT: Form Panel -->
+    <div class="editor-form-panel" id="formPanel">
+      <!-- Section Navigation Pills -->
+      <div class="section-pills" id="sectionPills">
+        <button class="pill active" data-section="personal">
+          <i data-lucide="user"></i> Personal
+        </button>
+        <button class="pill" data-section="summary">
+          <i data-lucide="sparkles"></i> Summary
+        </button>
+        <button class="pill" data-section="experience">
+          <i data-lucide="briefcase"></i> Experience
+        </button>
+        <button class="pill" data-section="education">
+          <i data-lucide="graduation-cap"></i> Education
+        </button>
+        <button class="pill" data-section="skills">
+          <i data-lucide="wrench"></i> Skills
+        </button>
+        <button class="pill" data-section="projects">
+          <i data-lucide="folder-open"></i> Projects
+        </button>
+      </div>
+
+      <!-- FORM SECTIONS -->
+      <div class="form-sections-container" id="formSections">
+
+        <!-- === PERSONAL INFO === -->
+        <div class="form-section active" id="section-personal">
+          <div class="section-title-row">
+            <h2><i data-lucide="user"></i> Personal Information</h2>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fullName">Full Name *</label>
+              <input type="text" id="fullName" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="jobTitle">Job Title</label>
+              <input type="text" id="jobTitle" placeholder="e.g. Frontend Developer">
+            </div>
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" placeholder="john@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" placeholder="+1 234 567 8900">
+            </div>
+            <div class="form-group">
+              <label for="location">Location</label>
+              <input type="text" id="location" placeholder="New York, NY">
+            </div>
+            <div class="form-group">
+              <label for="website">Website / LinkedIn</label>
+              <input type="url" id="website" placeholder="https://linkedin.com/in/johndoe">
+            </div>
+          </div>
+        </div>
+
+        <!-- === PROFESSIONAL SUMMARY === -->
+        <div class="form-section" id="section-summary">
+          <div class="section-title-row">
+            <h2><i data-lucide="sparkles"></i> Professional Summary</h2>
+            <button class="btn btn-ai btn-sm" id="btnGenerateSummary">
+              <i data-lucide="sparkles"></i>
+              Generate with AI
+            </button>
+          </div>
+          <div class="form-group">
+            <label for="summary">Write a brief professional summary (2-4 sentences)</label>
+            <textarea id="summary" rows="5" placeholder="A results-driven software developer with 3+ years of experience..."></textarea>
+            <span class="char-count"><span id="summaryCount">0</span> / 500 characters</span>
+          </div>
+        </div>
+
+        <!-- === WORK EXPERIENCE === -->
+        <div class="form-section" id="section-experience">
+          <div class="section-title-row">
+            <h2><i data-lucide="briefcase"></i> Work Experience</h2>
+            <button class="btn btn-outline btn-sm" id="btnAddExperience">
+              <i data-lucide="plus"></i> Add Position
+            </button>
+          </div>
+          <div class="repeating-items" id="experienceList">
+            <!-- Experience items are added dynamically by JS -->
+          </div>
+          <div class="empty-state" id="experienceEmpty">
+            <i data-lucide="briefcase"></i>
+            <p>No experience added yet</p>
+            <button class="btn btn-outline btn-sm" onclick="addExperience()">
+              <i data-lucide="plus"></i> Add Your First Position
+            </button>
+          </div>
+        </div>
+
+        <!-- === EDUCATION === -->
+        <div class="form-section" id="section-education">
+          <div class="section-title-row">
+            <h2><i data-lucide="graduation-cap"></i> Education</h2>
+            <button class="btn btn-outline btn-sm" id="btnAddEducation">
+              <i data-lucide="plus"></i> Add Education
+            </button>
+          </div>
+          <div class="repeating-items" id="educationList">
+            <!-- Education items added dynamically -->
+          </div>
+          <div class="empty-state" id="educationEmpty">
+            <i data-lucide="graduation-cap"></i>
+            <p>No education added yet</p>
+            <button class="btn btn-outline btn-sm" onclick="addEducation()">
+              <i data-lucide="plus"></i> Add Your Education
+            </button>
+          </div>
+        </div>
+
+        <!-- === SKILLS === -->
+        <div class="form-section" id="section-skills">
+          <div class="section-title-row">
+            <h2><i data-lucide="wrench"></i> Skills</h2>
+          </div>
+          <div class="form-group">
+            <label>Type a skill and press Enter to add it</label>
+            <div class="skills-input-wrapper">
+              <div class="skills-tags" id="skillsTags">
+                <!-- Tags added dynamically -->
+              </div>
+              <input type="text" id="skillInput" placeholder="e.g. JavaScript, React, Python...">
+            </div>
+          </div>
+          <div class="skill-suggestions" id="skillSuggestions">
+            <span class="suggestion-label">Suggestions:</span>
+            <button class="skill-suggestion-btn" data-skill="JavaScript">JavaScript</button>
+            <button class="skill-suggestion-btn" data-skill="Python">Python</button>
+            <button class="skill-suggestion-btn" data-skill="React">React</button>
+            <button class="skill-suggestion-btn" data-skill="Node.js">Node.js</button>
+            <button class="skill-suggestion-btn" data-skill="SQL">SQL</button>
+            <button class="skill-suggestion-btn" data-skill="Git">Git</button>
+            <button class="skill-suggestion-btn" data-skill="HTML/CSS">HTML/CSS</button>
+            <button class="skill-suggestion-btn" data-skill="TypeScript">TypeScript</button>
+          </div>
+        </div>
+
+        <!-- === PROJECTS === -->
+        <div class="form-section" id="section-projects">
+          <div class="section-title-row">
+            <h2><i data-lucide="folder-open"></i> Projects</h2>
+            <button class="btn btn-outline btn-sm" id="btnAddProject">
+              <i data-lucide="plus"></i> Add Project
+            </button>
+          </div>
+          <div class="repeating-items" id="projectList">
+            <!-- Projects added dynamically -->
+          </div>
+          <div class="empty-state" id="projectsEmpty">
+            <i data-lucide="folder-open"></i>
+            <p>No projects added yet</p>
+            <button class="btn btn-outline btn-sm" onclick="addProject()">
+              <i data-lucide="plus"></i> Add Your First Project
+            </button>
+          </div>
+        </div>
+
+      </div><!-- /form-sections-container -->
+    </div><!-- /editor-form-panel -->
+
+    <!-- DIVIDER -->
+    <div class="panel-divider" id="panelDivider"></div>
+
+    <!-- RIGHT: Preview Panel -->
+    <div class="editor-preview-panel" id="previewPanel">
+      <div class="preview-toolbar">
+        <h3>Live Preview</h3>
+        <div class="template-switcher">
+          <button class="tmpl-btn active" data-template="modern" title="Modern">
+            <i data-lucide="layout-template"></i>
+          </button>
+          <button class="tmpl-btn" data-template="classic" title="Classic">
+            <i data-lucide="file-text"></i>
+          </button>
+          <button class="tmpl-btn" data-template="minimal" title="Minimal">
+            <i data-lucide="minus-square"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="preview-scroll">
+        <div class="resume-page" id="resumePreview">
+          <!-- Resume preview renders here via JS -->
+          <div class="preview-placeholder">
+            <i data-lucide="eye"></i>
+            <p>Start typing to see your resume preview</p>
+          </div>
+        </div>
+      </div>
+    </div><!-- /editor-preview-panel -->
+  </main>
+
+  <!-- Firebase SDK (for saving) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+  <!-- Our Scripts (load order matters!) -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script src="js/firestore-service.js"></script>
+  <script src="js/resume-state.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/ai-service.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>
